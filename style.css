@@ -121,3 +121,66 @@ footer {
 @media (max-width: 560px) {
   .figure-grid { grid-template-columns: 1fr; }
 }
+
+
+/* Homepage: tighter academic typography and vertical rhythm */
+.home {
+  font-size: 15.5px;
+  line-height: 1.42;
+}
+.home .site-header {
+  min-height: 58px;
+}
+.home .intro {
+  padding: 38px 0 30px;
+}
+.home h1 {
+  font-size: clamp(34px, 4.5vw, 42px);
+  margin-bottom: 9px;
+}
+.home .intro-text {
+  line-height: 1.4;
+}
+.home .projects {
+  padding-bottom: 28px;
+}
+.home h2 {
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+.home .project {
+  gap: 15px;
+  padding: 16px 0 17px;
+}
+.home .project-type {
+  margin-bottom: 4px;
+  font-size: 12px;
+}
+.home h3 {
+  font-size: 21px;
+  margin-bottom: 6px;
+}
+.home .project-content > p:not(.project-type):not(.keywords) {
+  margin-bottom: 7px;
+  line-height: 1.42;
+}
+.home .keywords {
+  margin: 8px 0;
+  line-height: 1.35;
+}
+.home .statement,
+.home .detail-section {
+  padding: 20px 0 23px;
+}
+.home .statement p,
+.home .detail-section > p {
+  margin-bottom: 8px;
+  line-height: 1.42;
+}
+.home footer {
+  padding: 13px 0 20px;
+}
+@media (max-width: 560px) {
+  .home .intro { padding: 32px 0 25px; }
+  .home .project { padding: 14px 0 15px; }
+}
