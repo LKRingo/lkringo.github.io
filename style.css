@@ -13,8 +13,8 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--text);
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 15px;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 16px;
   line-height: 1.65;
 }
 a { color: var(--link); text-decoration: none; }
@@ -29,16 +29,16 @@ a:hover { text-decoration: underline; }
   justify-content: space-between;
   align-items: center;
   border-bottom: 1px solid var(--line);
-  font-size: 13px;
+  font-size: 15px;
 }
 .site-title { color: var(--text); font-weight: 600; }
 nav { display: flex; gap: 22px; }
 .intro { padding: 76px 0 64px; }
-h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; line-height: 1.25; }
-h1 { font-size: clamp(34px, 5vw, 46px); margin: 0 0 16px; }
+h1, h2, h3 { font-family: "Times New Roman", Times, serif; font-weight: 400; line-height: 1.25; }
+h1 { font-size: clamp(36px, 5vw, 48px); margin: 0 0 16px; }
 .intro-text { max-width: 650px; color: var(--muted); margin: 0; }
 .projects { padding: 0 0 56px; }
-h2 { font-size: 25px; margin: 0 0 24px; }
+h2 { font-size: 27px; margin: 0 0 24px; }
 .project {
   display: grid;
   grid-template-columns: 48px 1fr;
@@ -46,18 +46,18 @@ h2 { font-size: 25px; margin: 0 0 24px; }
   padding: 25px 0 28px;
   border-top: 1px solid var(--line);
 }
-.project-number { color: #777; font-family: Georgia, serif; font-size: 18px; }
+.project-number { color: #777; font-size: 18px; }
 .project-type {
   margin: 0 0 7px;
   color: var(--muted);
-  font-size: 11px;
-  letter-spacing: .08em;
+  font-size: 13px;
+  letter-spacing: .04em;
 }
-h3 { font-size: 22px; margin: 0 0 10px; }
+h3 { font-size: 24px; margin: 0 0 10px; }
 .project-content > p:not(.project-type):not(.keywords) { max-width: 690px; margin: 0 0 12px; }
-.keywords { color: var(--muted); font-size: 13px; margin: 14px 0; }
-.links { display: flex; gap: 20px; font-size: 13px; }
-.project-note { color: var(--muted); font-size: 12px; font-style: italic; }
+.keywords { color: var(--muted); font-size: 14px; margin: 14px 0; }
+.links { display: flex; gap: 20px; font-size: 14px; }
+.project-note { color: var(--muted); font-size: 13px; font-style: italic; }
 .statement {
   border-top: 1px solid var(--line);
   padding: 32px 0 54px;
@@ -69,7 +69,7 @@ footer {
   display: flex;
   justify-content: space-between;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 14px;
 }
 @media (max-width: 560px) {
   .site-header, main, footer { width: calc(100% - 36px); }
