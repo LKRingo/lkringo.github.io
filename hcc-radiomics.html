@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Undergraduate research project investigating CT radiomics and histogram features for small focal liver lesions.">
+  <title>CT Radiomics in HCC | Technical Portfolio</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="../../">Neuroimaging: Technical Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../../#projects">Projects</a>
+      <a href="https://github.com/LKRingo/lkringo.github.io">Repository</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="project-type">PROJECT 02 · QUANTITATIVE MEDICAL IMAGING</p>
+      <h1>CT Radiomics for Small Hepatic Lesions</h1>
+      <p class="intro-text">An undergraduate research project investigating whether multiphasic CT radiomic and histogram features could help distinguish hepatocellular carcinoma (HCC) from non-HCC focal liver lesions smaller than 20 mm, within the LI-RADS LR-2 to LR-4 categories.</p>
+      <p class="keywords">Retrospective study · CT · Radiomics · Image segmentation · Logistic regression</p>
+      <div class="links">
+        <a href="Thesis_poster.pdf">Research poster (PDF)</a>
+        <a href="manuscript.pdf">Full thesis manuscript (PDF)</a>
+        <a href="https://github.com/LKRingo/lkringo.github.io/tree/main/projects/hcc-radiomics">Project files</a>
+      </div>
+    </section>
+
+    <section class="statement">
+      <h2>Research question</h2>
+      <p>Can quantitative image features extracted from multiphasic CT provide additional discriminatory information for small focal hepatic lesions classified as indeterminate or probably benign/probably HCC under the LI-RADS framework?</p>
+    </section>
+
+    <section class="detail-section">
+      <h2>Study design and data</h2>
+      <p>The retrospective study analysed 42 focal hepatic lesions from 42 different patients. Lesions were smaller than 20 mm and classified as LI-RADS LR-2, LR-3 or LR-4. The cohort contained 14 HCC and 28 non-HCC lesions. HCC diagnoses included biopsy confirmation.</p>
+      <p>CT images included unenhanced, arterial, portal venous and delayed phases. Imaging was acquired using a single GE Discovery VCT 64 PET/CT system under the study protocol.</p>
+      <div class="data-table">
+        <table>
+          <tbody>
+            <tr><th scope="row">Total lesions / patients</th><td>42 / 42</td></tr>
+            <tr><th scope="row">HCC</th><td>14</td></tr>
+            <tr><th scope="row">Non-HCC</th><td>28</td></tr>
+            <tr><th scope="row">Lesion size</th><td>Less than 20 mm</td></tr>
+            <tr><th scope="row">LI-RADS categories</th><td>LR-2 to LR-4</td></tr>
+            <tr><th scope="row">CT phases</th><td>Unenhanced, arterial, portal venous, delayed</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <h2>Imaging and analysis workflow</h2>
+      <ol class="workflow">
+        <li><strong>Lesion classification</strong><span>Lesions were categorized using the LI-RADS framework.</span></li>
+        <li><strong>Segmentation and phase alignment</strong><span>Lesion volumes of interest were generated using semi-automated GrowCut segmentation, followed by manual correction. Cross-phase registration was performed manually to account for respiratory displacement and differences in lesion conspicuity.</span></li>
+        <li><strong>Quantitative feature extraction</strong><span>Shape, first-order and texture features were extracted across CT phases. Texture families included GLCM, GLSZM, GLRLM, NGTDM and GLDM. Histogram intensity distributions were also evaluated.</span></li>
+        <li><strong>Reproducibility assessment</strong><span>Inter-observer feature reliability was assessed using intraclass correlation coefficients (ICC).</span></li>
+        <li><strong>Statistical modelling</strong><span>Logistic regression models were developed using individual feature groups and combined radiomic/histogram features. Discrimination was assessed using ROC curves and AUC, with DeLong tests used for AUC comparisons.</span></li>
+        <li><strong>Internal validation</strong><span>The selected combined-feature model was evaluated using repeated three-fold cross-validation as described in the original thesis.</span></li>
+      </ol>
+    </section>
+
+    <section class="detail-section">
+      <h2>Key findings</h2>
+      <p>The combined radiomic and histogram model (Model 10) achieved the highest reported apparent AUC among the evaluated models.</p>
+      <div class="result-grid">
+        <div><span class="result-value">0.972</span><span class="result-label">Reported AUC</span></div>
+        <div><span class="result-value">92.9%</span><span class="result-label">Reported accuracy (39/42)</span></div>
+        <div><span class="result-value">3</span><span class="result-label">Selected predictors</span></div>
+      </div>
+      <p>The selected features were:</p>
+      <ul>
+        <li>Portal venous phase histogram percentage of pixels in the 80–89 HU range.</li>
+        <li>Delayed-phase GLDM Large Dependence Low Gray Level Emphasis.</li>
+        <li>Unenhanced-phase GLRLM Short Run Emphasis.</li>
+      </ul>
+      <p>Although Model 10 had the numerically highest AUC, the reported DeLong comparisons showed a statistically significant difference only against the shape-feature model. The study therefore does not establish that the combined model was statistically superior to every other feature model.</p>
+    </section>
+
+    <section class="detail-section">
+      <h2>Interpretation and limitations</h2>
+      <p>This project provided practical experience in quantitative CT analysis, lesion segmentation, multiphase image alignment, radiomic feature extraction, reproducibility assessment and statistical model evaluation. The findings are exploratory and should not be interpreted as evidence of clinical readiness.</p>
+      <ul>
+        <li><strong>Small cohort:</strong> 42 lesions, including 14 HCC cases, limits model stability and the reliability of performance estimates.</li>
+        <li><strong>Single-centre and single-scanner data:</strong> Generalisability to other scanners, protocols and patient populations was not established.</li>
+        <li><strong>Internal rather than external validation:</strong> No independent external cohort was available.</li>
+        <li><strong>Potential feature-selection bias:</strong> The original records do not establish whether feature selection was repeated independently within each cross-validation training fold. If predictors were selected using the full dataset before cross-validation, information leakage could have inflated the validation results.</li>
+        <li><strong>Segmentation and registration:</strong> Manual corrections and cross-phase alignment may introduce observer-dependent variability.</li>
+        <li><strong>Clinical utility:</strong> The study did not demonstrate improved patient outcomes, clinical decision-making or diagnostic performance over radiologist assessment or LI-RADS alone.</li>
+      </ul>
+      <p>Accordingly, the reported AUC and accuracy should be viewed as preliminary findings from a small retrospective dataset, not as validated diagnostic performance.</p>
+    </section>
+
+    <section class="detail-section">
+      <h2>Relevance to medical imaging</h2>
+      <p>The work connects image acquisition and reconstruction characteristics with quantitative image analysis. It also illustrates how segmentation quality, spatial alignment, feature reproducibility and validation strategy influence the interpretation of imaging research. These principles are relevant to broader medical imaging and neuroimaging workflows, while the study itself was performed in abdominal CT rather than MRI.</p>
+    </section>
+
+    <section class="statement">
+      <h2>Original research materials</h2>
+      <p>The poster and full undergraduate thesis are provided for transparency. This project is presented as undergraduate research completed in 2018; it was not an externally validated clinical AI system and was not published as a peer-reviewed journal article.</p>
+      <div class="links">
+        <a href="Thesis_poster.pdf">View poster</a>
+        <a href="manuscript.pdf">Read thesis manuscript</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="../../#projects">← Back to projects</a>
+    <a href="https://github.com/LKRingo/lkringo.github.io">GitHub</a>
+  </footer>
+</body>
+</html>
