@@ -97,3 +97,27 @@ footer {
   .result-value { font-size: 25px; }
   .result-label { font-size: 12px; }
 }
+
+.figure-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 760px;
+  margin: 20px 0 4px;
+}
+.figure-grid figure { margin: 0; min-width: 0; }
+.figure-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  background: #fafafa;
+}
+.figure-grid figcaption {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 7px;
+}
+@media (max-width: 560px) {
+  .figure-grid { grid-template-columns: 1fr; }
+}
