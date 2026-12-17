@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Undergraduate research project investigating CT radiomics and histogram features for small focal liver lesions.">
+  <meta name="description" content="Undergraduate research exploring quantitative characterisation of multiphasic CT features in small focal hepatic lesions.">
   <title>CT Radiomics in HCC | Technical Portfolio</title>
-  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="site-header">
-    <a class="site-title" href="../../">Neuroimaging: Technical Portfolio</a>
+    <a class="site-title" href="index.html">Neuroimaging: Technical Portfolio</a>
     <nav aria-label="Main navigation">
-      <a href="../../#projects">Projects</a>
+      <a href="index.html#projects">Projects</a>
       <a href="https://github.com/LKRingo/lkringo.github.io">Repository</a>
     </nav>
   </header>
@@ -20,33 +20,34 @@
     <section class="intro">
       <p class="project-type">PROJECT 02 · QUANTITATIVE MEDICAL IMAGING</p>
       <h1>CT Radiomics for Small Hepatic Lesions</h1>
-      <p class="intro-text">An undergraduate research project investigating whether multiphasic CT radiomic and histogram features could help distinguish hepatocellular carcinoma (HCC) from non-HCC focal liver lesions smaller than 20 mm, within the LI-RADS LR-2 to LR-4 categories.</p>
-      <p class="keywords">Retrospective study · CT · Radiomics · Image segmentation · Logistic regression</p>
+      <p class="intro-text">An undergraduate research project exploring whether quantitative features extracted from multiphasic CT could characterise small focal hepatic lesions and distinguish HCC from non-HCC lesions within the LI-RADS LR-2 to LR-4 categories.</p>
+      <p class="keywords">Retrospective study · Multiphasic CT · Radiomics · Image segmentation · Logistic regression</p>
       <div class="links">
-        <a href="Thesis_poster.pdf">Research poster (PDF)</a>
-        <a href="manuscript.pdf">Full thesis manuscript (PDF)</a>
+        <a href="projects/hcc-radiomics/Thesis_poster.pdf">Research poster (PDF)</a>
+        <a href="projects/hcc-radiomics/manuscript.pdf">Full thesis manuscript (PDF)</a>
         <a href="https://github.com/LKRingo/lkringo.github.io/tree/main/projects/hcc-radiomics">Project files</a>
       </div>
     </section>
 
     <section class="statement">
-      <h2>Research question</h2>
-      <p>Can quantitative image features extracted from multiphasic CT provide additional discriminatory information for small focal hepatic lesions classified as indeterminate or probably benign/probably HCC under the LI-RADS framework?</p>
+      <h2>Research rationale</h2>
+      <p>Multiphasic CT assessment of hepatocellular carcinoma relies on established imaging characteristics, including arterial phase hyperenhancement and subsequent washout. In small lesions, however, these findings may be subtle and difficult to appreciate consistently by visual assessment.</p>
+      <p>This project explored whether quantitative radiomic and histogram analysis could characterise enhancement distributions and spatial texture patterns that may not be readily described through conventional visual interpretation. The aim was not to establish a new diagnostic criterion, but to investigate the discriminatory information contained within established multiphasic CT imaging data.</p>
     </section>
 
     <section class="detail-section">
       <h2>Study design and data</h2>
       <p>The retrospective study analysed 42 focal hepatic lesions from 42 different patients. Lesions were smaller than 20 mm and classified as LI-RADS LR-2, LR-3 or LR-4. The cohort contained 14 HCC and 28 non-HCC lesions. HCC diagnoses included biopsy confirmation.</p>
-      <p>CT images included unenhanced, arterial, portal venous and delayed phases. Imaging was acquired using a single GE Discovery VCT 64 PET/CT system under the study protocol.</p>
+      <p>Images included unenhanced, arterial, portal venous and delayed phases, acquired using a single GE Discovery VCT 64 PET/CT system under the study protocol.</p>
       <div class="data-table">
         <table>
           <tbody>
             <tr><th scope="row">Total lesions / patients</th><td>42 / 42</td></tr>
-            <tr><th scope="row">HCC</th><td>14</td></tr>
-            <tr><th scope="row">Non-HCC</th><td>28</td></tr>
+            <tr><th scope="row">HCC / non-HCC</th><td>14 / 28</td></tr>
             <tr><th scope="row">Lesion size</th><td>Less than 20 mm</td></tr>
             <tr><th scope="row">LI-RADS categories</th><td>LR-2 to LR-4</td></tr>
             <tr><th scope="row">CT phases</th><td>Unenhanced, arterial, portal venous, delayed</td></tr>
+            <tr><th scope="row">Scanner</th><td>GE Discovery VCT 64 PET/CT</td></tr>
           </tbody>
         </table>
       </div>
@@ -55,8 +56,8 @@
     <section class="detail-section">
       <h2>Imaging and analysis workflow</h2>
       <ol class="workflow">
-        <li><strong>Lesion classification</strong><span>Lesions were categorized using the LI-RADS framework.</span></li>
-        <li><strong>Segmentation and phase alignment</strong><span>Lesion volumes of interest were generated using semi-automated GrowCut segmentation, followed by manual correction. Cross-phase registration was performed manually to account for respiratory displacement and differences in lesion conspicuity.</span></li>
+        <li><strong>Lesion classification</strong><span>Lesions were categorised using the LI-RADS framework.</span></li>
+        <li><strong>Segmentation and phase alignment</strong><span>Lesion volumes of interest were generated using semi-automated GrowCut segmentation, followed by manual correction. Cross-phase alignment was performed manually to account for respiratory displacement and differences in lesion conspicuity.</span></li>
         <li><strong>Quantitative feature extraction</strong><span>Shape, first-order and texture features were extracted across CT phases. Texture families included GLCM, GLSZM, GLRLM, NGTDM and GLDM. Histogram intensity distributions were also evaluated.</span></li>
         <li><strong>Reproducibility assessment</strong><span>Inter-observer feature reliability was assessed using intraclass correlation coefficients (ICC).</span></li>
         <li><strong>Statistical modelling</strong><span>Logistic regression models were developed using individual feature groups and combined radiomic/histogram features. Discrimination was assessed using ROC curves and AUC, with DeLong tests used for AUC comparisons.</span></li>
@@ -66,52 +67,90 @@
 
     <section class="detail-section">
       <h2>Key findings</h2>
-      <p>The combined radiomic and histogram model (Model 10) achieved the highest reported apparent AUC among the evaluated models.</p>
+      <p>The combined radiomic and histogram model (Model 10) produced the highest reported apparent AUC among the evaluated models.</p>
       <div class="result-grid">
-        <div><span class="result-value">0.972</span><span class="result-label">Reported AUC</span></div>
+        <div><span class="result-value">0.972</span><span class="result-label">Reported apparent AUC</span></div>
         <div><span class="result-value">92.9%</span><span class="result-label">Reported accuracy (39/42)</span></div>
         <div><span class="result-value">3</span><span class="result-label">Selected predictors</span></div>
       </div>
-      <p>The selected features were:</p>
+      <p>The thesis also reported a test-fold accuracy of 85.5% during repeated three-fold cross-validation. The distinction between apparent model performance and cross-validation performance is important when interpreting these results.</p>
+      <p><strong>Features retained in Model 10:</strong></p>
       <ul>
         <li>Portal venous phase histogram percentage of pixels in the 80–89 HU range.</li>
         <li>Delayed-phase GLDM Large Dependence Low Gray Level Emphasis.</li>
         <li>Unenhanced-phase GLRLM Short Run Emphasis.</li>
       </ul>
-      <p>Although Model 10 had the numerically highest AUC, the reported DeLong comparisons showed a statistically significant difference only against the shape-feature model. The study therefore does not establish that the combined model was statistically superior to every other feature model.</p>
+      <p>Although Model 10 had the numerically highest AUC, the reported DeLong comparisons showed a statistically significant difference only against the shape-feature model. The study therefore did not establish that the combined model was statistically superior to every other feature model.</p>
     </section>
 
     <section class="detail-section">
-      <h2>Interpretation and limitations</h2>
-      <p>This project provided practical experience in quantitative CT analysis, lesion segmentation, multiphase image alignment, radiomic feature extraction, reproducibility assessment and statistical model evaluation. The findings are exploratory and should not be interpreted as evidence of clinical readiness.</p>
+      <h2>Insights: interpreting the selected features</h2>
+      <p>The three retained predictors describe different aspects of the lesion rather than three direct measurements of a single diagnostic sign. Their mathematical definitions can be interpreted radiologically at a hypothesis level, but they should not be assigned a specific biological meaning without further validation.</p>
+
+      <h3>1. Portal venous histogram: 80–89 HU</h3>
+      <p><strong>What it measures.</strong> The proportion of voxels within the lesion volume of interest whose portal venous phase attenuation falls between 80 and 89 HU. This is a first-order intensity-distribution feature; it does not measure the mean attenuation or the degree of washout.</p>
+      <p><strong>Possible radiological relevance.</strong> It describes part of the lesion's attenuation distribution during the portal venous phase, when enhancement of the background liver is also important to lesion conspicuity. The same absolute lesion attenuation can represent relative hyperattenuation or hypoattenuation depending on the surrounding liver attenuation.</p>
+      <p><strong>Interpretive boundary.</strong> A single HU bin cannot establish washout. That would require a relative comparison with background liver and assessment of enhancement across phases. The feature may be associated with enhancement characteristics, but the study did not demonstrate that it specifically quantified washout.</p>
+
+      <h3>2. Delayed-phase GLDM: Large Dependence Low Gray Level Emphasis</h3>
+      <p><strong>What it measures.</strong> The Gray Level Dependence Matrix describes how many neighbouring voxels have gray levels similar to a given voxel. Large Dependence Low Gray Level Emphasis gives greater weight to larger neighbourhood dependencies at lower discretised gray levels.</p>
+      <p><strong>Possible radiological relevance.</strong> It may be sensitive to spatially extended regions of relatively low discretised intensity in the delayed-phase lesion texture. This could reflect patterns of delayed-phase attenuation and its spatial distribution.</p>
+      <p><strong>Interpretive boundary.</strong> “Low gray level” is defined by the feature-extraction discretisation, not necessarily by an absolute CT attenuation threshold. The feature cannot, by itself, be interpreted as necrosis, fibrosis or a specific tissue component.</p>
+
+      <h3>3. Unenhanced-phase GLRLM: Short Run Emphasis</h3>
+      <p><strong>What it measures.</strong> The Gray Level Run Length Matrix describes contiguous runs of similar discretised gray levels along specified directions. Short Run Emphasis weights shorter runs more strongly; a higher value generally indicates a greater prevalence of short gray-level runs relative to longer ones.</p>
+      <p><strong>Possible radiological relevance.</strong> In unenhanced CT, this describes native attenuation texture before intravenous contrast enhancement. It may capture fine-scale spatial variation in the lesion's baseline appearance.</p>
+      <p><strong>Interpretive boundary.</strong> Short Run Emphasis is not a direct measure of malignancy or tissue heterogeneity. Its value depends on image discretisation, voxel geometry, directions and feature-extraction settings. It cannot identify cellularity, trabecular architecture or other histological properties without a separate correlation study.</p>
+
+      <h3>Putting the features together</h3>
+      <p>At a conceptual level, the model combined three complementary descriptions:</p>
       <ul>
-        <li><strong>Small cohort:</strong> 42 lesions, including 14 HCC cases, limits model stability and the reliability of performance estimates.</li>
-        <li><strong>Single-centre and single-scanner data:</strong> Generalisability to other scanners, protocols and patient populations was not established.</li>
-        <li><strong>Internal rather than external validation:</strong> No independent external cohort was available.</li>
-        <li><strong>Potential feature-selection bias:</strong> The original records do not establish whether feature selection was repeated independently within each cross-validation training fold. If predictors were selected using the full dataset before cross-validation, information leakage could have inflated the validation results.</li>
-        <li><strong>Segmentation and registration:</strong> Manual corrections and cross-phase alignment may introduce observer-dependent variability.</li>
-        <li><strong>Clinical utility:</strong> The study did not demonstrate improved patient outcomes, clinical decision-making or diagnostic performance over radiologist assessment or LI-RADS alone.</li>
+        <li><strong>Portal venous phase:</strong> the distribution of attenuation values within a defined intensity range.</li>
+        <li><strong>Delayed phase:</strong> the spatial organisation of relatively low discretised gray-level regions.</li>
+        <li><strong>Unenhanced phase:</strong> short-range native attenuation texture.</li>
       </ul>
-      <p>Accordingly, the reported AUC and accuracy should be viewed as preliminary findings from a small retrospective dataset, not as validated diagnostic performance.</p>
+      <p>This combination suggests that the model drew information from multiple phases and spatial scales. It does not show that the predictors correspond to specific vascular or histopathological mechanisms. Establishing those relationships would require direct comparison with conventional quantitative enhancement measurements, radiologist assessments and histopathology.</p>
+    </section>
+
+    <section class="detail-section">
+      <h2>Reflection</h2>
+      <p>Looking back, I see the central value of this project as an exploration of how established imaging characteristics might be quantitatively characterised, rather than the discovery of a new diagnostic biomarker. The clinical motivation was that recognised multiphasic CT findings, including washout, can be subtle in small lesions. Quantitative analysis offered a way to describe image intensity distributions and spatial patterns in a more structured and reproducible form.</p>
+      <p>However, the selected features also exposed an important distinction between mathematical discrimination and radiological explanation. A feature can contribute to a statistical model without having an immediately interpretable clinical meaning. In this study, the portal venous histogram feature was not a direct washout measurement, and the texture features could not be mapped to specific histological properties. The model's performance therefore did not establish why these features were associated with HCC.</p>
+      <p>The small retrospective cohort, lack of independent external validation and uncertainty about whether feature selection was repeated within each cross-validation fold further limit the strength of the conclusions. These considerations reinforced the importance of evaluating not only whether a quantitative feature separates groups, but also whether it is reproducible, generalisable and biologically or radiologically interpretable.</p>
+      <p>This has influenced how I approach quantitative imaging more broadly. Image acquisition, reconstruction, spatial resolution, noise and preprocessing all shape the data from which quantitative features are derived. In neuroimaging, the same principle applies: a numerical metric should not be treated as a direct biological measurement without understanding the acquisition and analysis steps that produced it.</p>
+    </section>
+
+    <section class="detail-section">
+      <h2>Limitations</h2>
+      <ul>
+        <li><strong>Small cohort:</strong> 42 lesions, including 14 HCC cases, limits model stability and the precision of performance estimates.</li>
+        <li><strong>Single-centre and single-scanner data:</strong> Generalisability to other scanners, protocols and patient populations was not established.</li>
+        <li><strong>No independent external validation:</strong> The model was not tested in a separate external cohort.</li>
+        <li><strong>Potential feature-selection bias:</strong> The original records do not establish whether feature selection was repeated independently within each cross-validation training fold. If predictors were selected using the full dataset before cross-validation, information leakage could have inflated validation performance.</li>
+        <li><strong>Segmentation and registration:</strong> Manual corrections and cross-phase alignment may introduce observer-dependent variability.</li>
+        <li><strong>Limited biological interpretation:</strong> No direct feature-to-histopathology correlation or comparison against quantitative washout measurements was performed.</li>
+        <li><strong>Clinical utility:</strong> The study did not demonstrate improved decision-making or diagnostic performance over radiologist assessment or LI-RADS alone.</li>
+      </ul>
+      <p>The reported AUC and accuracy should therefore be viewed as exploratory findings from a small retrospective dataset, not as validated diagnostic performance.</p>
     </section>
 
     <section class="detail-section">
       <h2>Relevance to medical imaging</h2>
-      <p>The work connects image acquisition and reconstruction characteristics with quantitative image analysis. It also illustrates how segmentation quality, spatial alignment, feature reproducibility and validation strategy influence the interpretation of imaging research. These principles are relevant to broader medical imaging and neuroimaging workflows, while the study itself was performed in abdominal CT rather than MRI.</p>
+      <p>This project provided experience in lesion segmentation, multiphase image alignment, quantitative feature extraction, reproducibility assessment and statistical model evaluation. More broadly, it highlighted that quantitative analysis is only as interpretable and reliable as the acquisition, image processing and validation methods supporting it. These principles are relevant to medical imaging and neuroimaging workflows, although this study itself was conducted in abdominal CT rather than MRI.</p>
     </section>
 
     <section class="statement">
       <h2>Original research materials</h2>
-      <p>The poster and full undergraduate thesis are provided for transparency. This project is presented as undergraduate research completed in 2018; it was not an externally validated clinical AI system and was not published as a peer-reviewed journal article.</p>
+      <p>The poster and full undergraduate thesis are provided for transparency. This project was completed as undergraduate research in 2018. It was not an externally validated clinical AI system and was not published as a peer-reviewed journal article.</p>
       <div class="links">
-        <a href="Thesis_poster.pdf">View poster</a>
-        <a href="manuscript.pdf">Read thesis manuscript</a>
+        <a href="projects/hcc-radiomics/Thesis_poster.pdf">View poster</a>
+        <a href="projects/hcc-radiomics/manuscript.pdf">Read thesis manuscript</a>
       </div>
     </section>
   </main>
 
   <footer>
-    <a href="../../#projects">← Back to projects</a>
+    <a href="index.html#projects">← Back to projects</a>
     <a href="https://github.com/LKRingo/lkringo.github.io">GitHub</a>
   </footer>
 </body>
