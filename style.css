@@ -41,7 +41,7 @@ h1 { font-size: clamp(36px, 5vw, 48px); margin: 0 0 16px; }
 h2 { font-size: 27px; margin: 0 0 20px; }
 .project {
   display: grid;
-  grid-template-columns: 48px 1fr;
+  grid-template-columns: 1fr;
   gap: 18px;
   padding: 23px 0 25px;
   border-top: 1px solid var(--line);
@@ -91,7 +91,7 @@ footer {
   .site-header, main, footer { width: calc(100% - 36px); }
   .site-header { align-items: flex-start; padding: 17px 0; gap: 12px; flex-direction: column; }
   .intro { padding: 44px 0 38px; }
-  .project { grid-template-columns: 30px 1fr; gap: 10px; }
+  .project { grid-template-columns: 1fr; gap: 10px; }
   .links { gap: 8px 14px; }
   .result-grid { gap: 10px; }
   .result-value { font-size: 25px; }
